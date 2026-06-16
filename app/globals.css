@@ -1,0 +1,266 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Antiqua";
+  src: url("/fonts/antiqua.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 142 76% 36%;
+    --primary-foreground: 355.7 100% 97.3%;
+    --secondary: 210 40% 98%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 98%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 98%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 142 76% 36%;
+    --radius: 0.5rem;
+    --font-inter: "Inter", sans-serif;
+    --font-antiqua: "Antiqua", serif;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 142 76% 36%;
+    --primary-foreground: 355.7 100% 97.3%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 142 76% 36%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-antiqua);
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-inter);
+  }
+}
+
+/* Адаптивность для мобильных устройств и планшетов */
+
+/* Мобильные устройства (до 640px) */
+@media (max-width: 640px) {
+  /* Hero секция */
+  .hero-section {
+    height: 400px !important;
+    margin: 0.5rem !important;
+  }
+
+  .hero-section h1 {
+    font-size: 1.5rem !important;
+  }
+
+  .hero-section p {
+    font-size: 1rem !important;
+  }
+
+  /* Заголовки секций */
+  section h2 {
+    font-size: 2rem !important;
+    margin-bottom: 2rem !important;
+  }
+
+  /* Секция товаров */
+  .products-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  /* Дополнительные изображения товаров */
+  .additional-images {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  /* Секция отзывов */
+  .reviews-section .bg-\[#B4BFA1\] {
+    padding: 1.5rem !important;
+    margin: 0 0.5rem !important;
+  }
+
+  .reviews-section .absolute {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    margin-bottom: 1rem !important;
+    max-width: 100% !important;
+  }
+
+  /* Секции О нас, Оффлайн, Как сделать заказ */
+  .two-column-section {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  .order-illustration {
+    max-width: 150px !important;
+    width: 150px !important;
+    height: auto !important;
+  }
+
+  .offline-illustration {
+    max-width: 300px !important;
+  }
+
+  /* Футер */
+  footer .grid {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+    text-align: center !important;
+  }
+
+  /* Навигация */
+  .header-nav {
+    display: none !important;
+  }
+
+  .mobile-menu-button {
+    display: block !important;
+  }
+}
+
+/* Планшеты (641px - 1024px) */
+@media (min-width: 641px) and (max-width: 1024px) {
+  /* Hero секция */
+  .hero-section {
+    height: 500px !important;
+  }
+
+  /* Секция товаров */
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Секция отзывов */
+  .reviews-section .absolute:nth-child(2) {
+    top: 8rem !important;
+    right: 1rem !important;
+  }
+
+  .reviews-section .absolute:nth-child(3) {
+    top: 18rem !important;
+    left: 2rem !important;
+  }
+
+  /* Двухколоночные секции */
+  .two-column-section {
+    gap: 3rem !important;
+  }
+
+  .order-illustration {
+    max-width: 200px !important;
+  }
+
+  .offline-illustration {
+    max-width: 400px !important;
+  }
+
+  /* Футер */
+  footer .grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* Большие планшеты и маленькие десктопы (1025px - 1280px) */
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .container {
+    max-width: 1024px !important;
+  }
+
+  .order-illustration {
+    max-width: 220px !important;
+  }
+
+  .offline-illustration {
+    max-width: 500px !important;
+  }
+}
+
+/* Применение классов для адаптивности */
+@layer components {
+  .hero-section {
+    @apply relative overflow-hidden rounded-lg mx-4 mt-4;
+    height: 600px;
+  }
+
+  .products-grid {
+    @apply grid gap-8 mb-12;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+
+  .additional-images {
+    @apply grid gap-8 mt-16;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+
+  .two-column-section {
+    @apply grid gap-12 items-center;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+
+  .reviews-section {
+    @apply py-16 px-4;
+  }
+
+  .order-illustration {
+    width: 250px;
+    height: 344px;
+    max-width: 250px;
+  }
+
+  .offline-illustration {
+    width: 600px;
+    height: 475px;
+    max-width: 600px;
+  }
+
+  .mobile-menu-button {
+    @apply hidden;
+  }
+
+  .header-nav {
+    @apply flex;
+  }
+}
